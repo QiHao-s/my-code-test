@@ -9,11 +9,12 @@ void playGame() {
     int target = rand() % 1000 + 1; 
     int guess;
     int tries = 0;
-    int max_tries = 10; // 给10次机会
+    int max_tries = 10; 
 
-    system("cls"); // 清空屏幕，保持界面干净
+    // Note: I removed system("cls") here because it causes bugs in VS Code debug console.
+    
     cout << "==================================" << endl;
-    cout << "      Welcome to Guessing Game 2.0!" << endl;
+    cout << "      Welcome to Guessing Game 2.0" << endl;
     cout << "  I have picked a number between 1 and 1000." << endl;
     cout << "  You have " << max_tries << " tries." << endl;
     cout << "==================================" << endl;
@@ -25,7 +26,7 @@ void playGame() {
 
         if (guess == target) {
             cout << "\n*** Congratulations! You got it in " << tries << " tries. ***" << endl;
-            return; // 猜对了，直接结束这个函数
+            return; 
         } else if (guess > target) {
             cout << "Too high! Try a smaller number." << endl;
         } else {
@@ -33,16 +34,14 @@ void playGame() {
         }
     }
 
-    // 如果 while 循环结束还没 return，说明次数用光了
     cout << "\n--- Out of tries! The correct number was: " << target << " ---" << endl;
 }
 
 int main() {
     char playAgain;
     
-    // 这是一个无限循环，直到玩家选择 'n'
     do {
-        playGame(); // 呼叫上面的游戏函数
+        playGame(); 
 
         cout << "\nDo you want to play again? (y/n): ";
         cin >> playAgain;
