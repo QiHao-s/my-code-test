@@ -16,3 +16,4 @@ Thumbs.db
 
 #5. 忽略 CodeArts 的本地文件
 .codeartsdoer/
+.security/
